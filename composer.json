@@ -1,0 +1,19 @@
+{
+    "require-dev": {
+        "mediawiki/mediawiki-codesniffer": "^51.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+	"scripts": {
+		"test": [
+			"phpcs -p -s --ignore=vendor ."
+		],
+		"fix": "phpcbf"
+    },
+    "require": {
+        "league/oauth2-client": "^2.9"
+    }
+}
