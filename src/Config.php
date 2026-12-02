@@ -45,78 +45,12 @@ class Config {
 		}
 	}
 
-	public function getClientId(): string {
-		$val = $this->data['clientId'] ?? null;
+	public function getString( string $key ): string {
+		$val = $this->data[ $key ] ?? null;
 		if ( is_string( $val ) ) {
 			return $val;
 		} else {
-			throw new Exception( "Config error: clientId must be set to a string" );
-		}
-	}
-
-	public function getRedirectUri(): string {
-		$val = $this->data['redirectUri'] ?? null;
-		if ( is_string( $val ) ) {
-			return $val;
-		} else {
-			throw new Exception( "Config error: redirectUri must be set to a string" );
-		}
-	}
-
-	public function getUpstreamRestUri(): string {
-		$val = $this->data['upstreamRestUri'] ?? null;
-		if ( is_string( $val ) ) {
-			return $val;
-		} else {
-			throw new Exception( "Config error: upstreamRestUri must be set to a string URI" );
-		}
-	}
-
-	public function getAuthorizeUri(): string {
-		return "{$this->getUpstreamRestUri()}/oauth2/authorize";
-	}
-
-	public function getAccessTokenUri(): string {
-		return "{$this->getUpstreamRestUri()}/oauth2/access_token";
-	}
-
-	public function getAccessProfileUri(): string {
-		return "{$this->getUpstreamRestUri()}/oauth2/resource/profile";
-	}
-
-	public function getDbHost(): string {
-		$val = $this->data['dbHost'] ?? null;
-		if ( is_string( $val ) ) {
-			return $val;
-		} else {
-			throw new Exception( "Config error: dbHost must be set to a string" );
-		}
-	}
-
-	public function getDbUser(): string {
-		$val = $this->data['dbUser'] ?? null;
-		if ( is_string( $val ) ) {
-			return $val;
-		} else {
-			throw new Exception( "Config error: dbUser must be set to a string" );
-		}
-	}
-
-	public function getDbPassword(): string {
-		$val = $this->data['dbPassword'] ?? null;
-		if ( is_string( $val ) ) {
-			return $val;
-		} else {
-			throw new Exception( "Config error: dbPassword must be set to a string" );
-		}
-	}
-
-	public function getDbName(): string {
-		$val = $this->data['dbName'] ?? null;
-		if ( is_string( $val ) ) {
-			return $val;
-		} else {
-			throw new Exception( "Config error: dbName must be set to a string" );
+			throw new Exception( "Config error: $key must be set to a string" );
 		}
 	}
 }

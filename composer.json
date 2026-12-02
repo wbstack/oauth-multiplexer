@@ -1,19 +1,16 @@
 {
-    "require-dev": {
-        "mediawiki/mediawiki-codesniffer": "^51.0"
-    },
-    "config": {
-        "allow-plugins": {
-            "dealerdirect/phpcodesniffer-composer-installer": true
-        }
-    },
+	"require-dev": {
+		"mediawiki/mediawiki-codesniffer": "^51.0"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		}
+	},
 	"scripts": {
-		"test": [
-			"phpcs -p -s --ignore=vendor ."
-		],
+		"phpcs": "phpcs -p -s --cache",
 		"fix": "phpcbf"
-    },
-    "require": {
-        "league/oauth2-client": "^2.9"
-    }
+	},
+	"require": {
+	}
 }

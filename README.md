@@ -16,28 +16,51 @@ It's meant to be used along with MediaWiki's PluggableAuth and WSOAuth extension
 
 Project began October 1, 2026 by Brooke Vibber <bvibber@pobox.com> under contract for Wikimedia Deutschland.
 
+Current state as of December 2, 2026:
+
+* code mostly worked out but it needs to have a few pieces put into place and fixed, coming shortly
+* current state is not yet functional, but most of the pieces are here
+    * add the registration CLI bits for client sites
+    * actually test and make redirects work in both directions
+
 ## Repo and bug reports
 
-* TODO: where is the repo living? (Wikimedia gitlab or something else?)
-* TODO: which bug tracker? (Wikimedia phab or something else?)
+* repo: https://gitlab.wikimedia.org/repos/wmde/oauth-multiplexer
 
 ## Installation and usage
 
-* TODO: install instructions
-* TODO: notes about configuration and usage
-  * you have to make a single registration on the upstream site (eg meta.wikimedia.org for the Wikibase Cloud case)
-    * TODO: details
-  * individual client sites must register
-    * TODO: details
+* drop the target onto a publicly visible HTTPS web site
+* register the client on the provider site as an OAuth 2.0 **non-confidential** client
+    * use `{base URI}/redirect.php` as the redirect/callback URL
+    * provide `{base URI}/authorize.php` as an override to the `authorizeUrl` key in the `WSOAuth` `PluggableAuth` configuration for the MediaWiki client
+* for each consumer client wiki with a unique URI, take its redirect URI and register that with the multiplexer
+    * eg `{wiki base URI}/w/index.php?title=Special:PluggableAuthLogin`
+	* register via CLI:
+	    * TODO: FINISH THESE TOOLS
+
+
+Configuration example:
+
+`LocalSettings.php`:
+
+```
+<?php
+
+return [
+	'clientId' => '................................',
+	'base' => 'https://oauth2-multiplex-demo.toolforge.org',
+	'upstream' => 'https://meta.wikimedia.org/w/rest.php/oauth2/authorize',
+];
+```
+
+Configuration needs to list the client ID from the upstream registration of the multiplexer as a client. This needs to be set up as an OAuth 2.0 client in non-confidential (PKCE) mode, meaning the client secret key will not be distributed to the server endpoints. Instead, PKCE validation keeps the redirects intact, and this multiplexer serves as a forwarding endpoint going out (replacing the `authorizeUrl` endpoint in the PluggableAuth WSOAuth2 configuration on the MediaWiki side) and on the way back (forwarding back to the actual site's redirect URI instead of the multiplexer's registration.).
 
 ## Internals notes
 
 * LAMP stack (PHP + MySQL/MariaDB) to fit alongside MediaWiki comfortably
-* HTTPS APIs for the proxy setup and calls
-* OAuth2 callback URL endpoint
+* HTTPS APIs for the outgoing setup via the authorize endpoint
+* Redirect to the OAuth2 callback URL endpoint
 
 ## Copyright and license
 
-oauth2-multiplex is copyright 2026 by Wikimedia Deutschland
-
-* TODO: double-check specs and pick suitable license
+oauth2-multiplex is copyright 2026 by Wikimedia Deutschland, under MIT license.

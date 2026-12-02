@@ -8,13 +8,15 @@
 // @author Brooke Vibber <bvibber@pobox.com>
 //
 
-// @fixme set up the autoloader to do this
-require __DIR__ . "/src/Config.php";
-require __DIR__ . "/src/Multiplexer.php";
-require __DIR__ . "/src/Store.php";
+require './autoload.php';
 
 use OAuth2Multiplexer\Config;
 use OAuth2Multiplexer\Multiplexer;
 
 $config = new Config( __DIR__ . "/LocalSettings.php" );
 $multiplexer = new Multiplexer( $config );
+
+$multiplexer->errorPage( 200, 'OAuth2 multiplexer',
+	"Put 'authorizeUrl' => '{$multiplexer->getAuthorizeUri()}' in your " .
+	"PluggableAuth config and register client sites."
+);
