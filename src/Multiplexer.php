@@ -54,12 +54,20 @@ class Multiplexer {
 		return "{$this->getBase()}/redirect.php";
 	}
 
-	public function getUpstreamRestUri(): string {
-		return $this->config->getString( 'upstreamRestUri' );
+	public function getUpstream(): string {
+		return $this->config->getString( 'upstream' );
 	}
 
-	public function getUpstreamAuthorizeUri(): string {
-		return "{$this->getUpstreamRestUri()}/oauth2/authorize";
+	public function getClientForRedirectUri( string $uri ): ?int {
+		return $this->store->getClientForRedirectUri( $uri );
+	}
+
+	public function getRedirectForState( string $state ): ?string {
+		return $this->store->getRedirectForState( $state );
+	}
+
+	public function registerState( string $state, int $clientId ): void {
+		$this->store->registerState( $state, $clientId );
 	}
 
 	public function errorPage( int $code, string $message, string $details = '' ): void {
@@ -71,7 +79,15 @@ class Multiplexer {
 		exit;
 	}
 
-	public function redirect( string $uri ): void {
+	public function redirect( string $uri, array $args ): void {
+		if ( $args ) {
+			$query = http_build_query( $args );
+			if ( strpos( $uri, '?' ) !== false ) {
+				$uri = "$uri&$query";
+			} else {
+				$uri = "$uri?$query";
+			}
+		}
 		header( 'Location: ' . $uri );
 		exit;
 	}

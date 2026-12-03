@@ -59,13 +59,13 @@ class Store {
 		$statement->bind_param( 's', $redirectUri );
 		if ( $statement->execute() ) {
 			$result = $statement->get_result();
-			return $result->fetch_field();
+			return $result->fetch_column( 0 );
 		} else {
 			throw new Exception( 'SQL error in client registration' );
 		}
 	}
 
-	public function garbageCollectStates() {
+	public function garbageCollectStates(): void {
 		$statement = $this->mysqli->prepare(
 			"DELETE FROM redirect_state WHERE DATE_ADD(redirect_timestamp, INTERVAL ? SECOND) < NOW()"
 		);
@@ -75,7 +75,7 @@ class Store {
 		$statement->execute();
 	}
 
-	public function registerState( string $state, int $clientId ) {
+	public function registerState( string $state, int $clientId ): void {
 		$statement = $this->mysqli->prepare(
 			"INSERT INTO redirect_state(redirect_timestamp, state_code, client_id) VALUES (NOW(), ?, ?)"
 		);
@@ -88,14 +88,14 @@ class Store {
 	public function getRedirectForState( string $state ): ?string {
 		$statement = $this->mysqli->prepare(
 			"SELECT redirect_uri " .
-			"FROM redirect_state LEFT JOIN client ON client_id=client.id" .
+			"FROM redirect_state LEFT JOIN client ON client_id=client.id " .
 			"WHERE state_code=?"
 		);
 		$statement->bind_param( 's', $state );
 		if ( $statement->execute() ) {
 			$result = $statement->get_result();
 			if ( $result->num_rows ) {
-				return $result->fetch_field();
+				return $result->fetch_column( 0 );
 			} else {
 				return null;
 			}
