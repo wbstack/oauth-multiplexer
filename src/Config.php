@@ -12,7 +12,9 @@
  * @link      https://example.com/
  */
 
-namespace OAuth2Multiplexer;
+namespace MediaWiki\OAuth2Multiplexer;
+
+use Exception;
 
 /**
  * Configuration logic

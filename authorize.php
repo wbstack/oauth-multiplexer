@@ -8,10 +8,10 @@
 // @author Brooke Vibber <bvibber@pobox.com>
 //
 
-require './autoload.php';
+require __DIR__ . '/autoload.php';
 
-use OAuth2Multiplexer\Config;
-use OAuth2Multiplexer\Multiplexer;
+use MediaWiki\OAuth2Multiplexer\Config;
+use MediaWiki\OAuth2Multiplexer\Multiplexer;
 
 $config = new Config( __DIR__ . "/LocalSettings.php" );
 $multiplexer = new Multiplexer( $config );

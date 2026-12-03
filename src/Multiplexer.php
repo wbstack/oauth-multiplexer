@@ -12,7 +12,7 @@
  * @link      https://example.com/
  */
 
-namespace OAuth2Multiplexer;
+namespace MediaWiki\OAuth2Multiplexer;
 
 use bin2hex;
 use random_bytes;
@@ -28,11 +28,13 @@ use random_bytes;
  * @link      https://example.com/
  */
 class Multiplexer {
-	private GenericProvider $provider;
+	private Config $config;
 	private Store $store;
+	private GenericProvider $provider;
 
 	public function __construct( Config $config ) {
 		$this->store = new Store( $config );
+		$this->config = $config;
 	}
 
 	/// OAuth2 configuration; incoming request must match expected client id key.
@@ -45,11 +47,11 @@ class Multiplexer {
 	}
 
 	public function getAuthorizeUri(): string {
-		return "${this->getBase()}/authorize.php";
+		return "{$this->getBase()}/authorize.php";
 	}
 
 	public function getRedirectUri(): string {
-		return "${this->getBase()}/redirect.php";
+		return "{$this->getBase()}/redirect.php";
 	}
 
 	public function getUpstreamRestUri(): string {

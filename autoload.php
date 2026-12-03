@@ -8,5 +8,5 @@
 // @author Brooke Vibber <bvibber@pobox.com>
 //
 
-$loader = require 'vendor/autoload.php';
-$loader->addPsr4( 'OAuth2Multiplexer', __DIR__ . '/src/' );
+$loader = require __DIR__ . '/vendor/autoload.php';
+$loader->addPsr4( 'MediaWiki\\OAuth2Multiplexer\\', __DIR__ . '/src/' );
