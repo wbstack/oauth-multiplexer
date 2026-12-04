@@ -41,9 +41,9 @@ Current state as of December 2, 2026:
 
 Configuration example:
 
-`LocalSettings.php`:
+Multiplexer's `LocalSettings.php`:
 
-```
+```php
 <?php
 
 return [
@@ -54,6 +54,38 @@ return [
 ```
 
 Configuration needs to list the client ID from the upstream registration of the multiplexer as a client. This needs to be set up as an OAuth 2.0 client in non-confidential (PKCE) mode, meaning the client secret key will not be distributed to the server endpoints. Instead, PKCE validation keeps the redirects intact, and this multiplexer serves as a forwarding endpoint going out (replacing the `authorizeUrl` endpoint in the PluggableAuth WSOAuth2 configuration on the MediaWiki side) and on the way back (forwarding back to the actual site's redirect URI instead of the multiplexer's registration.).
+
+Client MediaWiki's `LocalSettings.php`:
+
+```php
+// ...
+wfLoadExtension( 'PluggableAuth' );
+wfLoadExtension( 'WSOAuth' );
+$wgPluggableAuth_Config['wikimedia'] = [
+        'plugin' => 'WSOAuth',
+        'data' => [
+                'type' => 'mediawiki',
+                'uri' => 'https://meta.wikimedia.org/w',
+                // Client ID for the upstream client registration on meta.wikimedia.org, which specifies
+                // the redirect callback https://example.com/redirect.php
+                'clientId' => '................................',
+                // Client secret is empty, no value used for PKCE non-confidential clients.
+                'clientSecret' => '',
+                'migrateUsersByUsername' => true,
+                'extensionData' => [
+                        'version' => 2,
+                        // PKCE required for non-confidential registrations, required for the multiplexer:
+                        'pkce' => true,
+                        // Optional: to enable email address and real name fetching
+                        'private' => true,
+                        // Override for the authorization URL to point through the multiplexer.
+                        // 1234 is the client ID for this wiki when we registered its redirect
+                        // callback on the multiplexer, and is required to route properly:
+                        'authorizeUrl' => 'https://example.com/authorize.php/1234',
+                ],
+        ],
+];
+```
 
 ## Internals notes
 
