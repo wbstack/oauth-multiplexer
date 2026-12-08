@@ -3,7 +3,7 @@ CREATE TABLE client (
 	registration_timestamp DATETIME NOT NULL,
 	redirect_uri VARCHAR(255) NOT NULL,
 
-	INDEX redirect_uri_key(redirect_uri)
+	UNIQUE INDEX redirect_uri_key(redirect_uri)
 );
 
 CREATE TABLE redirect_state (
@@ -12,5 +12,5 @@ CREATE TABLE redirect_state (
 	client_id INT NOT NULL REFERENCES client(id) ON DELETE CASCADE,
 
 	INDEX redirect_timestamp_key (redirect_timestamp),
-	INDEX state_code_key (state_code)
+	UNIQUE INDEX state_code_key (state_code)
 );

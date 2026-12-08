@@ -48,7 +48,7 @@ class Store {
 		);
 		$statement->bind_param( 's', $redirectUri );
 		if ( $statement->execute() ) {
-			return $statement->insert_id;
+			return $this->mysqli->insert_id;
 		} else {
 			throw new Exception( 'SQL error in client registration' );
 		}

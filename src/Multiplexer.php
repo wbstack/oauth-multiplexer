@@ -42,12 +42,19 @@ class Multiplexer {
 		return $this->config->getString( 'clientId' );
 	}
 
+	/// Shared secret key for redirect registrations. If set this must be
+	/// provided at registration time, but need not be present in the service's
+	/// runtime configuration.
+	public function getRegistrationKey(): string {
+		return $this->config->getString( 'registrationKey' );
+	}
+
 	public function getBase(): string {
 		return $this->config->getString( 'base' );
 	}
 
-	public function getAuthorizeUri(): string {
-		return "{$this->getBase()}/authorize.php";
+	public function getAuthorizeUri( int $clientId ): string {
+		return "{$this->getBase()}/authorize.php/$clientId";
 	}
 
 	public function getRedirectUri(): string {
@@ -60,6 +67,10 @@ class Multiplexer {
 
 	public function getClientForRedirectUri( string $uri ): ?int {
 		return $this->store->getClientForRedirectUri( $uri );
+	}
+	
+	public function registerRedirectUri( string $redirectUri ): int {
+		return $this->store->registerRedirectUri( $redirectUri );
 	}
 
 	public function getRedirectForState( string $state ): ?string {
