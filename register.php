@@ -42,7 +42,6 @@ try {
 		$multiplexer->errorPage( 403, 'Forbidden', 'Empty redirect_uri on register.' );
 	}
 
-
 	$multiplexClientId = $multiplexer->registerRedirectUri( $redirectUri );
 
 	header( 'Content-Type: application/json' );

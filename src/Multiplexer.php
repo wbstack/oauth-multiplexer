@@ -68,7 +68,7 @@ class Multiplexer {
 	public function getClientForRedirectUri( string $uri ): ?int {
 		return $this->store->getClientForRedirectUri( $uri );
 	}
-	
+
 	public function registerRedirectUri( string $redirectUri ): int {
 		return $this->store->registerRedirectUri( $redirectUri );
 	}
