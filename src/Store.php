@@ -85,6 +85,25 @@ class Store {
 		}
 	}
 
+	public function getRedirectForClient( int $clientId ): ?string {
+		$statement = $this->mysqli->prepare(
+			"SELECT redirect_uri " .
+			"FROM client " .
+			"WHERE id=?"
+		);
+		$statement->bind_param( 'i', $clientId );
+		if ( $statement->execute() ) {
+			$result = $statement->get_result();
+			if ( $result->num_rows ) {
+				return $result->fetch_column( 0 );
+			} else {
+				return null;
+			}
+		} else {
+			throw new Exception( 'SQL error in client lookup' );
+		}
+	}
+
 	public function getRedirectForState( string $state ): ?string {
 		$statement = $this->mysqli->prepare(
 			"SELECT redirect_uri " .

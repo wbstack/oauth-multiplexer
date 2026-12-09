@@ -16,4 +16,4 @@ use MediaWiki\OAuth2Multiplexer\Multiplexer;
 $config = new Config( __DIR__ . "/LocalSettings.php" );
 $multiplexer = new Multiplexer( $config );
 
-$multiplexer->errorPage( 200, 'OAuth2 multiplexer', 'Oauth2 multiplexer' );
+echo 'OAuth2 multiplexer internals';

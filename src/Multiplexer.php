@@ -73,6 +73,10 @@ class Multiplexer {
 		return $this->store->registerRedirectUri( $redirectUri );
 	}
 
+	public function getRedirectForClient( int $clientId ): ?string {
+		return $this->store->getRedirectForClient( $clientId );
+	}
+
 	public function getRedirectForState( string $state ): ?string {
 		return $this->store->getRedirectForState( $state );
 	}
@@ -81,16 +85,33 @@ class Multiplexer {
 		$this->store->registerState( $state, $clientId );
 	}
 
-	public function errorPage( int $code, string $message, string $details = '' ): void {
-		header( "HTTP/1.1 $code $message" );
-		print "<h1>" . htmlspecialchars( "$code $message" ) . "</h1>\n";
-		if ( $details !== '' ) {
-			print "<p>" . htmlspecialchars( $details ) . "</p>\n";
-		}
-		exit;
+	private function errorCode( int $code, string $error ): void {
+		header( "HTTP/1.1 $code $error" );
 	}
 
-	public function redirect( string $uri, array $args ): void {
+	public function outputJson( mixed $data ): void {
+		header( 'Content-Type: application/json' );
+		echo json_encode( $data );
+	}
+
+	public function errorJson( int $code, string $error, string $message ): void {
+		$this->errorCode( $code, $message );
+		$this->outputJson( [
+			'code' => $code,
+			'error' => $error,
+			'message' => $message,
+		] );
+	}
+
+	public function errorPage( int $code, string $error, string $message ): void {
+		$this->errorCode( $code, $message );
+		print "<h1>" . htmlspecialchars( "$code $error" ) . "</h1>\n";
+		if ( $message !== '' ) {
+			print "<p>" . htmlspecialchars( $message ) . "</p>\n";
+		}
+	}
+
+	private function appendQueryArgs( string $uri, ?array $args ): string {
 		if ( $args ) {
 			$query = http_build_query( $args );
 			if ( strpos( $uri, '?' ) !== false ) {
@@ -99,8 +120,12 @@ class Multiplexer {
 				$uri = "$uri?$query";
 			}
 		}
+		return $uri;
+	}
+
+	public function redirect( string $uri, ?array $args ): void {
+		$uri = $this->appendQueryArgs( $uri, $args );
 		header( 'Location: ' . $uri );
-		exit;
 	}
 
 	/// Prepend some random hex bytes to the given state string.

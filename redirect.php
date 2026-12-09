@@ -23,23 +23,21 @@ try {
 
 	$state = $_GET['state'] ?? null;
 	if ( !$state ) {
-		$multiplexer->errorPage( 403, 'Forbidden', 'Missing state on callback redirect.' );
-		exit;
+		// This runs in the browser so is a user-visible page.
+		// Return an HTML-formatted error page, even if a basic one.
+		throw new Exception( 'Missing state on callback redirect.' );
 	}
 
 	$redirectUri = $multiplexer->getRedirectForState( $state );
 	if ( !$redirectUri ) {
-		$multiplexer->errorPage( 403, 'Forbidden', 'Unrecognized state on callback redirect.' );
-		exit;
+		throw new Exception( 'Unrecognized state on callback redirect.' );
 	}
 
 	// Restore the original state string without prepended random bytes.
 	$args = array_merge( $_GET, [
 		'state' => $multiplexer->collapseState( $state )
 	] );
-
 	$multiplexer->redirect( $redirectUri, $args );
-	exit;
-} catch ( Exception $e ) {
+} catch ( Throwable $e ) {
 	$multiplexer->errorPage( 500, 'Internal Server Error', $e->getMessage() );
 }
