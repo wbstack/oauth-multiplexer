@@ -8,12 +8,12 @@
 // @author Brooke Vibber <bvibber@pobox.com>
 //
 
-require __DIR__ . '/autoload.php';
+require dirname( __DIR__ ) . '/autoload.php';
 
 use MediaWiki\OAuth2Multiplexer\Config;
 use MediaWiki\OAuth2Multiplexer\Multiplexer;
 
-$config = new Config( __DIR__ . "/LocalSettings.php" );
+$config = new Config( dirname( __DIR__ ) . "/LocalSettings.php" );
 $multiplexer = new Multiplexer( $config );
 
 echo 'OAuth2 multiplexer internals';
