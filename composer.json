@@ -12,5 +12,6 @@
 		"fix": "phpcbf"
 	},
 	"require": {
+		"byjg/migration": "^6.0"
 	}
 }
