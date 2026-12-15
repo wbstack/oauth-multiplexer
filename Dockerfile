@@ -14,7 +14,8 @@ RUN composer dump-autoload --optimize --no-dev
 
 FROM php:8.4.28-apache
 
-RUN docker-php-ext-install mysqli
+RUN docker-php-ext-install mysqli \
+    && docker-php-ext-install pdo_mysql
 
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 
@@ -24,3 +25,5 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-av
 WORKDIR /var/www/html
 
 COPY --from=composer /app ./
+
+CMD ["/var/www/html/entrypoint.sh"]
